@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Win11DebloatMinimal - Dayline Utility</title>
+<meta name="claude:search" content="Landing page for Win11DebloatMinimal, a portable single-file Windows 11 debloater and optimizer. It shows what the tool does, an illustration of its dark interface, a status list and how to get it from GitHub. Styled like a blue-ink engraved plate on cream paper. Also called a software product page or app landing page.">
+<meta name="description" content="Win11DebloatMinimal is a portable, single-file Windows 11 debloater and optimizer: remove preinstalled apps, apply privacy and Explorer tweaks, install essentials with Winget, and undo tweaks from a journal.">
+<meta name="theme-color" content="#F4EFE4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Win11DebloatMinimal - Dayline Utility">
+<meta property="og:description" content="Portable, single-file Windows 11 debloater and optimizer. Trim. Tweak. Undo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232441A6'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%23F4EFE4' stroke-width='2'/%3E%3Cpath d='M7 14h18' stroke='%23F4EFE4' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--paper:#F4EFE4;--ink:#141B33;--blue:#2441A6;--muted:#444C6B;--line:rgba(36,65,166,.38);--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 auto 0 10px;width:5px;border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{top:12px}
+.wrap{position:relative;z-index:1;width:min(1080px,100% - 48px);margin-inline:auto}
+.eyebrow{font:500 13px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.05}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);text-align:center}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;max-width:420px;color:var(--blue)}
+.rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rule i{width:9px;height:9px;border:1px solid var(--blue);transform:rotate(45deg)}
+.lede{max-width:62ch;margin:20px auto 0;text-align:center;color:var(--muted)}
+section{position:relative;z-index:1;padding:96px 0}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+header{position:sticky;top:12px;z-index:10;padding:12px 0 0}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px 8px 20px;background:rgba(244,239,228,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px}
+.brand{font:500 22px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);text-decoration:none;white-space:nowrap}
+nav ul{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:8px 14px;font-size:15px;color:var(--ink);text-decoration:none;border-radius:999px}
+nav a:hover{color:var(--blue)}
+nav a.cta{background:var(--blue);color:#fff}
+nav a.cta:hover{color:#fff;opacity:.9}
+@media (max-width:640px){nav li:not(:last-child){display:none}.pill{padding-left:16px}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="pill">
+      <a class="brand" href="#top">Win11Debloat</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#what">What it does</a></li>
+          <li><a href="#preview">Preview</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a class="cta" href="#get">Get it</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.hero{padding:72px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{color:var(--blue);text-transform:uppercase}
+h1 .a{display:block;font-size:clamp(34px,5vw,56px);letter-spacing:.2em}
+h1 .b{display:block;font-size:clamp(56px,10.5vw,124px);letter-spacing:.07em;line-height:.95;margin-left:-.03em}
+h1 .c{display:block;font-size:clamp(26px,3.4vw,40px);font-style:italic;text-transform:lowercase;letter-spacing:.12em;margin-top:8px;color:var(--ink)}
+.divider{display:flex;align-items:center;gap:10px;margin:28px 0 18px;max-width:440px;color:var(--blue)}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--blue)}
+.divider i{width:9px;height:9px;border:1px solid var(--blue);transform:rotate(45deg)}
+.tag{font:500 14px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.hero p.intro{max-width:52ch;margin:24px 0 0;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;border:1px solid var(--blue);font:500 16px/1.2 var(--sans);text-decoration:none;color:var(--blue);transition:background .2s,color .2s}
+.btn:hover{background:rgba(36,65,166,.08)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#1c3487}
+.plate{position:relative;color:var(--blue)}
+.plate svg{display:block;width:100%;height:auto;overflow:visible}
+.plate .cap{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px;text-align:right}
+.frame{position:relative;border:1px solid var(--line);padding:10px;border-radius:180px 180px 14px 14px;background:rgba(255,255,255,.25)}
+.frame img{display:block;width:100%;height:auto;border-radius:170px 170px 6px 6px;mix-blend-mode:multiply}
+.tel{position:absolute;left:-6px;bottom:30%;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;background:var(--paper);border:1px solid var(--blue);border-radius:999px;font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.tg{display:inline-block;position:relative;width:26px;height:14px;border:1.5px solid var(--blue);border-radius:8px}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@media (max-width:860px){.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}.divider,.hero p.intro{margin-inline:auto}.actions{justify-content:center}.plate{max-width:400px;margin-inline:auto}.tel{left:0}}
+</style>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Dayline Utility</div>
+      <h1 id="h1" style="margin-top:14px"><span class="a">Win11</span><span class="b">Debloat</span><span class="c">minimal</span></h1>
+      <div class="divider" aria-hidden="true"><i></i></div>
+      <div class="tag">Trim. Tweak. Undo.</div>
+      <p class="intro">A portable, single-file debloater and optimizer for Windows 11. Remove preinstalled apps, switch privacy and Explorer settings, install essentials with Winget, and roll tweaks back from a journal. Nothing to install: run the script or the EXE.</p>
+      <div class="actions">
+        <a class="btn primary" href="#get">Get it</a>
+        <a class="btn" href="#what">See what it does</a>
+      </div>
+    </div>
+    <figure class="plate" style="margin:0">
+      <div class="frame">
+        <img src="https://raw.githubusercontent.com/mydayline/Windows-Debloater/main/horse.jpg" onerror="this.onerror=null;this.src='horse.jpg'" width="521" height="641" alt="Weathered terracotta horse with carved ornament in blue-toned print, beside two patterned clay pots and a plant.">
+        <span class="tel" aria-hidden="true"><i class="tg"></i>Telemetry &middot; off</span>
+      </div>
+      <figcaption class="cap">Fig. I &middot; The horse at the gate: telemetry, switched off</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.card{position:relative;padding:32px 28px 28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.35)}
+.card .num{font:500 15px/1 var(--serif);font-style:italic;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.card h3{font-size:34px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:14px 0 10px}
+.card p{margin:0;color:var(--muted);max-width:40ch}
+.card ul{margin:16px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink)}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="what" aria-labelledby="what-h">
+  <div class="wrap">
+    <h2 id="what-h" class="rv">What it does</h2>
+    <div class="rule rv" aria-hidden="true"><i></i></div>
+    <p class="lede rv">Three jobs, one window. Everything runs through real Windows commands and streams its result to a live log.</p>
+    <div class="cards">
+      <article class="card rv">
+        <div class="num">I</div>
+        <h3>Trim</h3>
+        <p>Remove preinstalled apps from a searchable list. Microsoft Store and Winget are not on it.</p>
+        <ul><li>17 apps listed, 11 preselected</li><li>Optional restore point first</li></ul>
+      </article>
+      <article class="card rv">
+        <div class="num">II</div>
+        <h3>Tweak</h3>
+        <p>Flip privacy and Explorer settings one by one, or apply a one-click preset. Telemetry is the Trojan horse: a gift that carries your data out. Here is its off switch.</p>
+        <ul><li>10 toggles, from telemetry to taskbar</li><li>Presets: Minimal, Balanced, Gaming</li></ul>
+      </article>
+      <article class="card rv">
+        <div class="num">III</div>
+        <h3>Undo</h3>
+        <p>Before a tweak changes anything, the old value is saved so it can be put back.</p>
+        <ul><li>.reg exports and a JSON undo journal</li><li>Undo Last or Revert All</li></ul>
+      </article>
+    </div>
+    <p class="lede rv" style="margin-top:40px">Also built in: silent Winget installs for 8 essentials (7-Zip, PowerToys, Brave, Notepad++, VLC, Git, Windows Terminal, Everything) and an update check across installed Winget apps.</p>
+  </div>
+</section>
+
+<style>
+.shot{margin:56px auto 0;max-width:900px;border-radius:16px;overflow:hidden;background:#0F1117;color:#E5E7EB;border:1px solid #232936;box-shadow:12px 12px 0 rgba(36,65,166,.18);display:grid;grid-template-columns:190px 1fr;font-family:"Segoe UI",var(--sans);text-align:left}
+.shot *{margin:0}
+.s-side{background:#141821;border-right:1px solid #232936;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.s-brand{padding:2px 8px 14px;font-weight:600;font-size:14px;color:#fff;line-height:1.2}
+.s-brand small{display:block;font-weight:400;font-size:11px;color:#9CA3AF}
+.s-nav{padding:9px 10px;border-radius:8px;font-size:13px;color:#9CA3AF}
+.s-nav.on{background:#1E2433;color:#fff}
+.s-admin{margin-top:auto;background:#1B202C;border-radius:8px;padding:10px;font-size:11px;color:#9CA3AF}
+.s-admin b{display:block;font-size:11px;letter-spacing:.06em;color:#10B981}
+.s-main{padding:18px 20px 20px}
+.s-main h4{font:600 18px/1.2 "Segoe UI",var(--sans);color:#fff}
+.s-main .sub{font-size:12px;color:#9CA3AF;margin:3px 0 14px}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.s-card{background:#181C26;border:1px solid #232936;border-radius:10px;padding:12px;font-size:12px;color:#9CA3AF}
+.s-card b{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+.s-btn{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:6px;font-weight:600;font-size:12px;color:#fff}
+.s-log{margin-top:12px;background:#0A0C10;border:1px solid #232936;border-radius:10px;padding:10px 12px;font:11.5px/1.6 Consolas,ui-monospace,monospace;color:#D1D5DB}
+.s-log .t{color:#9CA3AF}.s-log .ok{color:#10B981}.s-log .warn{color:#F59E0B}
+.s-log em{display:block;font:italic 11px var(--sans);color:#9CA3AF;margin-bottom:4px}
+.shot-cap{max-width:900px;margin:18px auto 0;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:700px){.shot{grid-template-columns:1fr}.s-side{display:none}.s-grid{grid-template-columns:1fr}}
+</style>
+<section id="preview" aria-labelledby="prev-h" style="padding-top:24px">
+  <div class="wrap">
+    <h2 id="prev-h" class="rv">The window</h2>
+    <div class="rule rv" aria-hidden="true"><i></i></div>
+    <p class="lede rv">Dark, compact, five views down the left: Overview and Presets, App Debloat, System Tweaks, Quick Install and Updates, Live Log and Undo.</p>
+    <div class="shot rv" role="img" aria-label="Illustration of the Overview and Presets view: a sidebar with five views, three preset cards and a few sample log lines.">
+      <div class="s-side" aria-hidden="true">
+        <div class="s-brand">Win11Debloat<small>Dayline Utility</small></div>
+        <div class="s-nav on">Overview &amp; Presets</div>
+        <div class="s-nav">App Debloat</div>
+        <div class="s-nav">System Tweaks</div>
+        <div class="s-nav">Quick Install &amp; Updates</div>
+        <div class="s-nav">Live Log &amp; Undo</div>
+        <div class="s-admin"><b>ADMIN ELEVATED</b>Win11</div>
+      </div>
+      <div class="s-main" aria-hidden="true">
+        <h4>Overview &amp; Presets</h4>
+        <p class="sub">Detect system status, check GitHub pushes, or apply a 1-click profile.</p>
+        <div class="s-grid">
+          <div class="s-card"><b>Minimal (Safe)</b>Privacy only.<br><span class="s-btn" style="background:#3B82F6">Apply Minimal</span></div>
+          <div class="s-card"><b>Balanced / Dev</b>Minimal + Explorer tweaks.<br><span class="s-btn" style="background:#10B981">Apply Balanced</span></div>
+          <div class="s-card"><b>Gaming Mode</b>Minimal + GameDVR off.<br><span class="s-btn" style="background:#8B5CF6">Apply Gaming</span></div>
+        </div>
+        <div class="s-log">
+          <em>Sample output</em>
+          <div><span class="t">[time]</span> <span class="ok">[OK]</span> Restore point created.</div>
+          <div><span class="t">[time]</span> <span class="ok">[OK]</span> Telemetry disabled (policy AllowTelemetry=0, DiagTrack off)</div>
+          <div><span class="t">[time]</span> <span class="warn">[WARN]</span> Restore point skipped: (example warning)</div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-cap rv">Redrawn for this page from the app's layout, not a screenshot. Log lines are sample text.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
+.two h3{font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding-bottom:12px;border-bottom:1px solid var(--blue);margin-bottom:8px}
+dl{margin:0}
+dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+dd{margin:2px 0 0;max-width:46ch}
+.status{list-style:none;margin:0;padding:0}
+.status li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;text-align:center;padding:3px 0;border-radius:999px;font:500 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.badge.done{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.badge.pend{border:1px dashed var(--ink);color:var(--ink)}
+.note{margin:16px 0 0;font-size:15px;color:var(--muted)}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:48px}}
+</style>
+<section id="status" aria-labelledby="stat-h">
+  <div class="wrap">
+    <h2 id="stat-h" class="rv">Facts &amp; status</h2>
+    <div class="rule rv" aria-hidden="true"><i></i></div>
+    <div class="two">
+      <div class="rv">
+        <h3>Facts</h3>
+        <dl>
+          <div><dt>Format</dt><dd>One PowerShell script with a WPF/XAML interface, plus an optional compiled EXE.</dd></div>
+          <div><dt>Runs on</dt><dd>Windows 11 with Windows PowerShell 5.1.</dd></div>
+          <div><dt>Rights</dt><dd>Administrator. The tool asks for elevation itself.</dd></div>
+          <div><dt>Installs with</dt><dd>Winget, for the Quick Install and update features.</dd></div>
+          <div><dt>Telemetry</dt><dd>Sets the policy to 0 and stops the DiagTrack service. Home and Pro treat 0 as the minimum level.</dd></div>
+          <div><dt>Scope</dt><dd>Tweaks write to the current user's registry and a few machine policies.</dd></div>
+          <div><dt>Repo check</dt><dd>Looks up the latest commit of mydayline/Windows-Debloater on GitHub.</dd></div>
+        </dl>
+      </div>
+      <div class="rv">
+        <h3>Status</h3>
+        <ul class="status">
+          <li><span class="badge done">Done</span><span>Five-view dark interface in one script</span></li>
+          <li><span class="badge done">Done</span><span>Presets: Minimal, Balanced, Gaming, Revert All</span></li>
+          <li><span class="badge done">Done</span><span>Restore point option, .reg exports, undo journal for tweaks</span></li>
+          <li><span class="badge done">Done</span><span>Live log with OK / WARN / ERR; long tasks run off the UI thread</span></li>
+          <li><span class="badge pend">Pending</span><span>Hands-on test on a clean Windows 11 machine</span></li>
+          <li><span class="badge pend">Pending</span><span>Code signing for the EXE (unsigned, so SmartScreen may warn)</span></li>
+          <li><span class="badge pend">Pending</span><span>Undo for app removals. Reinstall from the Store or Winget instead.</span></li>
+        </ul>
+        <p class="note">Done means written into the source. It does not mean tested; testing is listed as pending.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.get{text-align:center}
+.steps{list-style:none;counter-reset:s;margin:48px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;text-align:left}
+.steps li{counter-increment:s;padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.35)}
+.steps li::before{content:counter(s,upper-roman);display:block;font:italic 500 22px/1 var(--serif);letter-spacing:.2em;color:var(--blue);margin-bottom:10px}
+.steps b{font-weight:500;color:var(--ink)}
+.steps span{display:block;color:var(--muted);font-size:16px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+footer{position:relative;z-index:1;padding:40px 0 56px;border-top:1px solid var(--line);text-align:center;font-size:15px;color:var(--muted)}
+footer .brand{display:inline-block;margin-bottom:8px}
+footer p{max-width:62ch;margin:6px auto 0}
+</style>
+<section id="get" class="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 id="get-h" class="rv">Get it</h2>
+    <div class="rule rv" aria-hidden="true"><i></i></div>
+    <p class="lede rv">The repository holds three files: <code>launch.bat</code>, <code>Win11DebloatPortable.ps1</code> and <code>Win11DebloatMinimal.exe</code>.</p>
+    <ol class="steps">
+      <li class="rv"><b>Download</b><span>Get the files from the GitHub repository and keep them in one folder.</span></li>
+      <li class="rv"><b>Run</b><span>Double-click launch.bat to run the script, or double-click the EXE.</span></li>
+      <li class="rv"><b>Approve</b><span>Accept the administrator prompt, then create a restore point before you apply anything.</span></li>
+    </ol>
+    <div class="actions rv" style="justify-content:center;margin-top:40px">
+      <a class="btn primary" href="https://github.com/mydayline/Windows-Debloater/raw/main/Win11DebloatMinimal.exe" rel="noopener">Download the EXE</a>
+      <a class="btn" href="https://github.com/mydayline/Windows-Debloater">View on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">Win11DebloatMinimal</a>
+    <p>Dayline Utility. An independent project, not affiliated with or endorsed by Microsoft.</p>
+    <p>Use at your own risk. Create a restore point first and review the script before running it.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
