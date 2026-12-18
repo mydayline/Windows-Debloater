@@ -7,11 +7,10 @@ A single-file, portable Windows 11 debloater and optimizer with a dark WPF GUI. 
 | File | Purpose |
 |------|---------|
 | `Win11DebloatPortable.ps1` | The whole app: embedded WPF/XAML UI, tweaks, app removal, Winget installer, undo journal |
-| `launch.bat` | Double-click launcher. Elevates to Administrator and lets you run the script directly or build the EXE first |
-| `build_exe.ps1` | Compiles the script into `Win11DebloatMinimal.exe` with PS2EXE |
-| `dayline.ico` | Optional. If present next to the script, it is used as the window, taskbar and EXE icon |
+| `launch.bat` | Double-click launcher. Elevates to Administrator and runs the `.ps1` |
+| `Win11DebloatMinimal.exe` | Prebuilt standalone version of the same script (no launcher needed) |
 
-Keep all files in the same folder.
+Keep the files in the same folder. An optional `dayline.ico` placed next to the script is used as the window and taskbar icon.
 
 ## Requirements
 
@@ -22,8 +21,7 @@ Keep all files in the same folder.
 
 ## Quick start
 
-1. Double-click `launch.bat` and accept the UAC prompt.
-2. Choose **[1] Run PowerShell** to start immediately, or **[2] Build EXE and Run** to compile and launch the `.exe`.
+Double-click `launch.bat` and accept the UAC prompt, or double-click `Win11DebloatMinimal.exe`.
 
 Or run it directly from an elevated PowerShell:
 
@@ -31,13 +29,7 @@ Or run it directly from an elevated PowerShell:
 powershell -NoProfile -STA -ExecutionPolicy Bypass -File .\Win11DebloatPortable.ps1
 ```
 
-## Building the EXE
-
-```powershell
-.\build_exe.ps1
-```
-
-This installs the `ps2exe` module (current user) if needed and produces `Win11DebloatMinimal.exe` with the admin manifest, no console window and STA threading (required for WPF). The EXE is not signed, so SmartScreen or antivirus may warn on first run.
+The EXE is not code-signed, so SmartScreen or antivirus may warn on first run.
 
 ## Views
 
