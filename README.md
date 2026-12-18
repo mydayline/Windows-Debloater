@@ -18,7 +18,7 @@ No installer. Double-click and run.
 
 <br>
 
-### 🌐 [**Visit the website**](https://shrill-cake-1c99.dwdutta01.workers.dev/#top)
+### 🌐 [**Visit the website**](https://mydayline.github.io/Windows-Debloater/)
 
 [📦 Files](#-files) · [🚀 Quick start](#-quick-start) · [🪟 Views](#-views) · [🛡️ Safety & undo](#️-safety--undo) · [🧪 Testing](#-testing-safely) · [📝 Notes](#-notes)
 
@@ -152,6 +152,6 @@ Use at your own risk. 🔍 Review the script before running it on a machine you 
 
 **Made with 💙 by Dayline**
 
-[🌐 Website](https://shrill-cake-1c99.dwdutta01.workers.dev/#top) · [⬆️ Back to top](#-win11debloatminimal)
+[🌐 Website](https://mydayline.github.io/Windows-Debloater/) · [⬆️ Back to top](#-win11debloatminimal)
 
 </div>
