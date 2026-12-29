@@ -30,7 +30,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-
 #trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#2441A6;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
 #rider{position:absolute;left:0;top:0;pointer-events:none;z-index:2;width:var(--g)}
 @media print{#trail,#rider{display:none}}
-</style></head>
+</style><style>
+.pill{position:relative}
+.more{position:relative}.more summary{cursor:pointer;list-style:none;padding:8px 14px;font-size:15px}.more summary::-webkit-details-marker{display:none}.more summary::after{content:" \25BE"}
+.more div,.menu{background:var(--paper)}.more div{position:absolute;right:0;top:calc(100% + 10px);display:grid;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px #141b3326}
+nav a:not(.cta)[aria-current]{background:#2441a61a;color:var(--blue)}
+.menu{display:none;font:500 15px var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px}.up[hidden]{display:none}
+.family{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:18px}.family a{color:var(--blue)}
+@media (max-width:860px){
+.js .menu{display:block;margin-left:auto}
+.js header nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;max-height:75vh;overflow:auto;box-shadow:0 14px 34px #141b3326}
+.js header nav.open{display:block}
+header nav ul{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+header nav ul li:not(:last-child),header nav ul li{display:block}
+.more div{position:static;box-shadow:none}
+}
+@media print{.up,.menu{display:none!important}}
+</style>
+</head>
 <body>
 <style>
 a{color:var(--blue)}
@@ -67,11 +85,13 @@ nav a.cta:hover{color:#fff;opacity:.9}
   <div class="wrap">
     <div class="pill">
       <a class="brand" href="#top">Win11Debloat</a>
-      <nav aria-label="Primary">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#what">What it does</a></li>
           <li><a href="#preview">Preview</a></li>
           <li><a href="#status">Status</a></li>
+          <li><details class="more"><summary>More apps</summary><div><a href="https://mydayline.github.io/">Dayline home</a><a href="https://github.com/mydayline/DAYLINE">DAYLINE on GitHub</a><a href="https://mydayline.github.io/tunefetch/">TuneFetch</a><a href="https://github.com/mydayline/ghostdesk">ghostdesk</a><a href="https://www.instagram.com/my_dayline/">Instagram</a></div></details></li>
           <li><a class="cta" href="#get">Get it</a></li>
         </ul>
       </nav>
@@ -312,6 +332,7 @@ footer p{max-width:62ch;margin:6px auto 0}
     <p>Dayline Utility. An independent project, not affiliated with or endorsed by Microsoft.</p>
     <p>Use at your own risk. Create a restore point first and review the script before running it.</p>
   </div>
+  <div class="family"><a href="https://mydayline.github.io/">Dayline home</a><a href="https://github.com/mydayline/DAYLINE">DAYLINE on GitHub</a><a href="https://mydayline.github.io/tunefetch/">TuneFetch</a><a href="https://github.com/mydayline/ghostdesk">ghostdesk</a><a href="https://www.instagram.com/my_dayline/">Instagram</a></div>
 </footer>
 
 <script>
@@ -330,5 +351,21 @@ w=g*(.95-.6*k),y=Math.min(m.offsetHeight-w,Math.max(120,innerHeight*.55-top));
 var hop=rm?0:Math.sin(y/28);h.style.width=w+'px';h.style.transform='translate('+(X(y)-w/2)+'px,'+(y-w/2-Math.abs(hop)*w*.08)+'px) rotate('+hop*5+'deg)'}
 function draw(){g=parseFloat(getComputedStyle(m.querySelector('section')).paddingRight);W=m.clientWidth;var d='M'+X(0)+' 0';for(var y=12;y<=m.offsetHeight;y+=12)d+='L'+X(y).toFixed(1)+' '+y;p.setAttribute('d',d);move()}
 new ResizeObserver(draw).observe(m);addEventListener('scroll',move,{passive:true});h.onload=draw})();
-</script></body>
+</script><a class="up" href="#top" aria-label="Back to top" hidden>&#8593;</a>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var nav=document.getElementById('site-nav'),btn=document.querySelector('.menu'),more=nav.querySelector('.more'),up=document.querySelector('.up');
+var items=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+function shut(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');more.open=false}
+btn.onclick=function(){btn.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+document.addEventListener('click',function(e){if(e.target.closest('a')||!e.target.closest('header'))shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+function mark(){var cur;items.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)cur=a});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=items[items.length-1];
+items.forEach(function(a){a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});up.hidden=scrollY<600}
+addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script>
+</body>
 </html>
